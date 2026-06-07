@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="妆遇集 - 美妆摄影预约平台，对接化妆师、摄影师与用户，无需注册即可浏览，支持本地预约、入驻、即时聊天。">
+<meta name="keywords" content="美妆,化妆,新娘妆,COS妆,摄影,写真,旅拍,古风摄影,婚礼摄影,预约">
+<meta name="theme-color" content="#ff6b81">
+<meta name="author" content="妆遇集">
+<meta property="og:title" content="妆遇集 - 美妆摄影服务平台">
+<meta property="og:description" content="对接化妆师、摄影师与用户的美妆摄影预约平台">
+<meta property="og:type" content="website">
+<title>妆遇集 - 美妆摄影服务平台</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Microsoft YaHei",sans-serif;}
+a{text-decoration:none;color:#333;}ul{list-style:none;}
+body{background:#fafafa;}
+
+.header{width:100%;height:70px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,0.05);position:sticky;top:0;z-index:99;}
+.nav{max-width:1200px;margin:0 auto;height:100%;display:flex;align-items:center;justify-content:space-between;padding:0 20px;}
+.logo-wrap{display:flex;align-items:center;gap:10px;cursor:pointer;}
+.logo-icon{width:42px;height:42px;background:linear-gradient(135deg,#ff6b81,#ff9aa8);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;}
+.logo-text{font-size:24px;font-weight:bold;color:#ff6b81;letter-spacing:2px;}
+.nav-menu{display:flex;gap:30px;}
+.nav-menu a{font-size:16px;line-height:70px;cursor:pointer;}
+.nav-menu a.active{color:#ff6b81;border-bottom:2px solid #ff6b81;}
+.nav-right{display:flex;align-items:center;gap:12px;}
+.search-box{display:flex;align-items:center;border:1px solid #ddd;border-radius:20px;padding:0 15px;height:36px;}
+.search-box input{border:none;outline:none;width:200px;height:30px;font-size:14px;background:transparent;}
+.search-box button{border:none;background:none;color:#ff6b81;cursor:pointer;}
+.btn{padding:8px 16px;border-radius:20px;border:none;cursor:pointer;font-size:14px;transition:all 0.2s;}
+.btn-pink{background:#ff6b81;color:#fff;}
+.btn-pink:hover{background:#ff5570;}
+.btn-white{background:#fff;border:1px solid #ff6b81;color:#ff6b81;}
+.btn-white:hover{background:#fff5f7;}
+.badge{background:#ff3b3b;color:#fff;border-radius:10px;padding:0 6px;font-size:11px;display:inline-block;margin-left:4px;line-height:18px;}
+
+.banner{width:100%;height:280px;background:linear-gradient(135deg,#ff9a9e 0%,#fad0c4 50%,#fbc2eb 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;}
+.banner h2{font-size:36px;margin-bottom:12px;text-shadow:0 2px 8px rgba(0,0,0,0.1);}
+.banner-desc{font-size:18px;margin-bottom:15px;letter-spacing:2px;}
+.banner p{font-size:16px;margin-bottom:25px;}
+.banner-btn{display:flex;gap:15px;}
+
+.section{max-width:1200px;margin:50px auto;padding:0 20px;}
+.section-title{text-align:center;font-size:26px;margin-bottom:30px;color:#333;position:relative;}
+.section-title::after{content:"";display:block;width:60px;height:3px;background:#ff6b81;margin:10px auto 0;border-radius:2px;}
+.section-title .more-link{position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:14px;color:#ff6b81;cursor:pointer;font-weight:normal;}
+.section-title .more-link::after{display:none;}
+.section-title .more-link:hover{text-decoration:underline;}
+.filter-tag{display:flex;justify-content:center;gap:12px;margin-bottom:25px;flex-wrap:wrap;}
+.tag{padding:6px 18px;border:1px solid #ddd;border-radius:20px;cursor:pointer;font-size:14px;}
+.tag.active{background:#ff6b81;color:#fff;border-color:#ff6b81;}
+.list-wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px;}
+.card{border:1px solid #f0f0f0;border-radius:12px;overflow:hidden;transition:0.3s;background:#fff;}
+.card:hover{box-shadow:0 8px 20px rgba(255,107,129,0.15);transform:translateY(-3px);}
+.card-avatar{width:100%;height:200px;object-fit:cover;}
+.card-info{padding:15px;}
+.card-name{font-size:16px;font-weight:bold;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;}
+.card-rating{font-size:12px;color:#ff9500;}
+.card-desc{font-size:13px;color:#666;margin-bottom:8px;line-height:1.5;height:40px;overflow:hidden;}
+.card-price{color:#ff6b81;font-weight:bold;margin-bottom:10px;font-size:15px;}
+.card-btn{width:100%;padding:9px 0;margin-bottom:6px;background:#ff6b81;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:14px;}
+.card-btn-second{width:100%;padding:9px 0;margin-bottom:6px;background:#fff;color:#ff6b81;border:1px solid #ff6b81;border-radius:6px;cursor:pointer;font-size:14px;}
+.card-btn-second:hover{background:#fff5f7;}
+
+.mask{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);display:none;align-items:center;justify-content:center;z-index:100;animation:fadeIn 0.2s;}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+.modal{width:450px;background:#fff;border-radius:12px;padding:30px;max-height:90vh;overflow-y:auto;animation:slideUp 0.3s;}
+@keyframes slideUp{from{transform:translateY(20px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+.modal-full{width:700px;max-height:80vh;overflow-y:auto;}
+.modal-chat{width:600px;height:600px;display:flex;flex-direction:column;}
+.close{text-align:right;cursor:pointer;color:#999;margin-bottom:10px;font-size:16px;}
+.close:hover{color:#666;}
+.modal h3{text-align:center;margin-bottom:20px;color:#333;}
+.modal input,.modal textarea,.modal select{width:100%;height:40px;padding:0 12px;margin-bottom:12px;border:1px solid #e0e0e0;border-radius:6px;outline:none;font-size:14px;}
+.modal textarea{height:80px;padding-top:10px;resize:none;font-family:inherit;}
+.modal input:focus,.modal textarea:focus{border-color:#ff6b81;}
+.form-group-title{font-size:13px;color:#666;margin:8px 0 8px 2px;font-weight:500;}
+.form-group-title:first-child{margin-top:0;}
+.form-hint{font-size:12px;color:#999;margin:-6px 0 12px 2px;line-height:1.5;}
+.submit{width:100%;height:42px;background:#ff6b81;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:15px;margin-top:5px;}
+.submit:hover{background:#ff5570;}
+.tip{color:#ff3b3b;margin:8px 0;font-size:13px;min-height:18px;}
+.profile-avatar{width:90px;height:90px;border-radius:50%;object-fit:cover;margin:0 auto 15px;display:block;border:3px solid #fff0f3;}
+.portfolio-box{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px;}
+.portfolio-box img{width:200px;height:150px;object-fit:cover;border-radius:8px;cursor:pointer;transition:0.2s;}
+.portfolio-box img:hover{transform:scale(1.03);}
+
+.chat-header{padding:15px 20px;font-weight:bold;border-bottom:1px solid #f0f0f0;display:flex;align-items:center;gap:10px;}
+.chat-header-avatar{width:36px;height:36px;border-radius:50%;object-fit:cover;}
+.chat-box{flex:1;padding:20px;overflow-y:auto;background:#fafafa;}
+.chat-input-area{display:flex;padding:12px;border-top:1px solid #f0f0f0;background:#fff;align-items:center;gap:8px;}
+.chat-input{flex:1;padding:9px 12px;border:1px solid #e0e0e0;border-radius:6px;outline:none;font-size:14px;}
+.chat-input:focus{border-color:#ff6b81;}
+.send-btn{padding:9px 18px;background:#ff6b81;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:14px;}
+.send-btn:hover{background:#ff5570;}
+.icon-btn{width:36px;height:36px;border-radius:50%;border:1px solid #e0e0e0;background:#fff;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;}
+.icon-btn:hover{background:#fff5f7;border-color:#ff6b81;}
+.msg-me{text-align:right;margin-bottom:12px;display:flex;justify-content:flex-end;align-items:flex-end;gap:8px;}
+.msg-other{text-align:left;margin-bottom:12px;display:flex;align-items:flex-end;gap:8px;}
+.msg-avatar{width:32px;height:32px;border-radius:50%;object-fit:cover;flex-shrink:0;}
+.msg-content{max-width:60%;padding:9px 14px;border-radius:12px;word-break:break-word;font-size:14px;line-height:1.5;}
+.me-content{background:#ff6b81;color:#fff;}
+.other-content{background:#fff;color:#333;border:1px solid #f0f0f0;}
+.msg-time{font-size:11px;color:#999;margin:0 6px;}
+
+.worker-page{display:none;max-width:1200px;margin:40px auto;padding:0 20px;}
+.worker-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;}
+.worker-page-title{font-size:24px;color:#333;}
+.worker-section{margin-bottom:40px;background:#fff;padding:25px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.04);}
+.worker-section h3{font-size:20px;margin-bottom:18px;color:#333;display:flex;align-items:center;gap:8px;}
+.worker-section h3::before{content:"";display:inline-block;width:4px;height:18px;background:#ff6b81;border-radius:2px;}
+.schedule-add{display:flex;gap:10px;align-items:center;margin-bottom:20px;flex-wrap:wrap;}
+.schedule-add input[type=date]{padding:8px 12px;border:1px solid #ddd;border-radius:6px;font-size:14px;}
+.schedule-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;}
+.schedule-chip{background:#fff5f7;border:1px solid #ffd1db;color:#ff6b81;padding:10px 14px;border-radius:8px;text-align:center;font-size:14px;position:relative;}
+.schedule-chip .del{position:absolute;top:4px;right:6px;cursor:pointer;color:#ff95a8;font-size:16px;line-height:1;}
+.schedule-chip .del:hover{color:#ff6b81;}
+.conv-list{display:flex;flex-direction:column;gap:12px;}
+.conv-item{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #f0f0f0;border-radius:8px;cursor:pointer;transition:all 0.2s;}
+.conv-item:hover{background:#fff5f7;border-color:#ffd1db;}
+.conv-avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;background:#eee;}
+.conv-info{flex:1;min-width:0;}
+.conv-name{font-size:15px;font-weight:600;color:#333;margin-bottom:4px;}
+.conv-last{font-size:13px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.conv-time{font-size:12px;color:#aaa;margin-left:auto;flex-shrink:0;}
+.conv-delete{background:transparent;border:none;color:#ccc;font-size:16px;cursor:pointer;padding:4px 8px;border-radius:4px;transition:all 0.2s;flex-shrink:0;}
+.conv-delete:hover{background:#ffe5ea;color:#ff3b3b;}
+.conv-unread{display:inline-block;background:#ff6b81;color:#fff;font-size:12px;padding:0 6px;border-radius:10px;margin-left:6px;}
+.order-item{border:1px solid #f0f0f0;border-radius:10px;padding:15px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;}
+.order-info p{margin:4px 0;font-size:14px;color:#555;}
+.order-info p strong{color:#333;}
+.order-actions{display:flex;gap:8px;flex-direction:column;}
+
+.modal-conv{width:520px;height:600px;display:flex;flex-direction:column;}
+.conv-list{flex:1;overflow-y:auto;}
+.conv-item{padding:14px 18px;border-bottom:1px solid #f5f5f5;cursor:pointer;display:flex;align-items:center;gap:12px;transition:0.2s;}
+.conv-item:hover{background:#fff5f7;}
+.conv-avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;flex-shrink:0;}
+.conv-body{flex:1;overflow:hidden;}
+.conv-top{display:flex;justify-content:space-between;align-items:center;}
+.conv-name{font-size:14px;font-weight:bold;color:#333;}
+.conv-time{font-size:12px;color:#999;}
+.conv-last{font-size:13px;color:#666;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.conv-unread{background:#ff3b3b;color:#fff;border-radius:10px;padding:0 6px;font-size:11px;line-height:18px;min-width:18px;text-align:center;}
+
+.footer{width:100%;background:#333;color:#ccc;text-align:center;padding:30px;margin-top:60px;font-size:13px;}
+
+/* 评论相关 */
+.comment-section{margin-top:20px;border-top:1px solid #f0f0f0;padding-top:20px;}
+.comment-input-area{background:#fafafa;border-radius:10px;padding:15px;margin-bottom:20px;}
+.comment-textarea{width:100%;min-height:60px;padding:10px;border:1px solid #e0e0e0;border-radius:6px;outline:none;resize:none;font-size:14px;margin-bottom:10px;}
+.rating-stars{font-size:18px;color:#ddd;cursor:pointer;display:inline-block;margin-bottom:8px;}
+.rating-stars .star.active{color:#ff9500;}
+.upload-preview{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;}
+.upload-preview-item{width:60px;height:60px;border-radius:6px;overflow:hidden;position:relative;border:1px solid #e0e0e0;}
+.upload-preview-item img{width:100%;height:100%;object-fit:cover;}
+.upload-preview-item .del{position:absolute;top:2px;right:2px;width:18px;height:18px;background:rgba(0,0,0,0.5);color:#fff;border-radius:50%;cursor:pointer;font-size:12px;display:flex;align-items:center;justify-content:center;}
+.upload-tools{display:flex;gap:8px;align-items:center;}
+.emoji-panel{position:absolute;background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:10px;box-shadow:0 4px 12px rgba(0,0,0,0.1);z-index:10;max-width:280px;}
+.emoji-panel span{font-size:20px;cursor:pointer;padding:4px;display:inline-block;}
+.emoji-panel span:hover{background:#f5f5f5;border-radius:4px;}
+
+.comment-item{padding:15px 0;border-bottom:1px solid #f5f5f5;display:flex;gap:12px;}
+.comment-avatar{width:38px;height:38px;border-radius:50%;object-fit:cover;flex-shrink:0;}
+.comment-body{flex:1;}
+.comment-user{display:flex;align-items:center;gap:8px;margin-bottom:5px;}
+.comment-name{font-size:14px;font-weight:bold;color:#333;}
+.comment-stars{color:#ff9500;font-size:12px;}
+.comment-time{font-size:11px;color:#999;margin-left:auto;}
+.comment-text{font-size:14px;color:#555;line-height:1.6;margin:5px 0;word-break:break-word;}
+.comment-images{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+.comment-images img{width:80px;height:80px;object-fit:cover;border-radius:6px;cursor:pointer;transition:0.2s;}
+.comment-images img:hover{transform:scale(1.05);}
+.comment-actions{margin-top:5px;}
+.comment-actions span{font-size:12px;color:#999;cursor:pointer;margin-right:12px;}
+.comment-actions span:hover{color:#ff6b81;}
+
+.rating-summary{display:flex;align-items:center;gap:15px;padding:15px;background:#fffbf5;border-radius:8px;margin-bottom:15px;}
+.rating-big{font-size:32px;font-weight:bold;color:#ff9500;}
+.rating-detail{font-size:12px;color:#666;}
+.rating-detail p{margin:2px 0;}
+
+/* 工具 */
+.tab-bar{display:flex;gap:20px;border-bottom:2px solid #f0f0f0;margin-bottom:20px;}
+.tab-bar a{padding:10px 5px;cursor:pointer;color:#666;font-size:15px;border-bottom:2px solid transparent;margin-bottom:-2px;}
+.tab-bar a.active{color:#ff6b81;border-bottom-color:#ff6b81;}
+
+.empty-state{text-align:center;padding:40px;color:#999;}
+.empty-state-icon{font-size:48px;margin-bottom:10px;}
+
+.toast{position:fixed;top:80px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.8);color:#fff;padding:10px 20px;border-radius:6px;font-size:14px;z-index:9999;animation:toastIn 0.3s;}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,-10px);}to{opacity:1;transform:translate(-50%,0);}}
+
+.image-viewer{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);z-index:9999;display:none;align-items:center;justify-content:center;cursor:pointer;}
+.image-viewer img{max-width:90%;max-height:90%;object-fit:contain;}
+</style>
+</head>
+<body>
+
+<header class="header">
+    <div class="nav">
+        <div class="logo-wrap" onclick="goHome()">
+            <div class="logo-icon">📸</div>
+            <div class="logo-text">妆遇集</div>
+        </div>
+        <ul class="nav-menu" id="mainNav">
+            <li><a class="active" data-page="home" onclick="goHome()">首页</a></li>
+            <li><a data-page="makeup" onclick="goMakeup()">美妆专区</a></li>
+            <li><a data-page="photo" onclick="goPhoto()">摄影专区</a></li>
+            <li><a data-page="orders" onclick="goMyOrders()">我的预约</a></li>
+            <li id="navWorkerItem" style="display:none;"><a data-page="worker" onclick="goWorkerPage()">我的工作台</a></li>
+            <li id="navJoinItem"><a data-page="join" onclick="clickJoinNav()">申请入驻</a></li>
+        </ul>
+        <div class="nav-right">
+            <div class="search-box">
+                <input type="text" id="globalSearch" placeholder="搜索妆容/摄影师" onkeyup="if(event.key==='Enter')globalSearch()">
+                <button onclick="globalSearch()">🔍</button>
+            </div>
+            <div class="login-box" id="userBox"></div>
+        </div>
+    </div>
+</header>
+
+<div class="banner" id="homeBanner">
+    <h2>妆遇集 · 专业美妆摄影服务平台</h2>
+    <div class="banner-desc">妆遇美好，定格瞬间</div>
+    <p>甄选优质化妆师、摄影师，一站式预约服务</p>
+    <div class="banner-btn">
+        <a class="btn btn-pink" onclick="goMakeup()">进入美妆专区</a>
+        <a class="btn btn-white" onclick="goPhoto()">进入摄影专区</a>
+    </div>
+</div>
+
+<section class="section" id="makeup">
+    <h2 class="section-title">
+        美妆专区
+        <a class="more-link" onclick="goMakeup()">查看更多 →</a>
+    </h2>
+    <div class="filter-tag" id="makeupTags">
+        <div class="tag active" data-tag="all" onclick="filterCard('all','makeup',this)">全部妆容</div>
+        <div class="tag" data-tag="新娘妆" onclick="filterCard('新娘妆','makeup',this)">新娘妆</div>
+        <div class="tag" data-tag="COS妆" onclick="filterCard('COS妆','makeup',this)">COS妆</div>
+        <div class="tag" data-tag="日常妆" onclick="filterCard('日常妆','makeup',this)">日常妆</div>
+        <div class="tag" data-tag="聚会妆" onclick="filterCard('聚会妆','makeup',this)">聚会妆</div>
+    </div>
+    <div class="list-wrap" id="makeupList"></div>
+</section>
+
+<section class="section" id="photo">
+    <h2 class="section-title">
+        摄影专区
+        <a class="more-link" onclick="goPhoto()">查看更多 →</a>
+    </h2>
+    <div class="filter-tag" id="photoTags">
+        <div class="tag active" data-tag="all" onclick="filterCard('all','photo',this)">全部风格</div>
+        <div class="tag" data-tag="婚礼摄影" onclick="filterCard('婚礼摄影','photo',this)">婚礼摄影</div>
+        <div class="tag" data-tag="人像写真" onclick="filterCard('人像写真','photo',this)">人像写真</div>
+        <div class="tag" data-tag="古风摄影" onclick="filterCard('古风摄影','photo',this)">古风摄影</div>
+        <div class="tag" data-tag="旅拍" onclick="filterCard('旅拍','photo',this)">旅拍</div>
+    </div>
+    <div class="list-wrap" id="photoList"></div>
+</section>
+
+<!-- 我的预约页 -->
+<section class="section" id="myOrdersPage" style="display:none;">
+    <h2 class="section-title">我的预约</h2>
+    <div id="myOrdersContainer"></div>
+</section>
+
+<!-- 从业者后台 -->
+<div class="worker-page" id="workerPage">
+    <div class="worker-topbar">
+        <h2 class="worker-page-title">我的工作台</h2>
+        <div>
+            <button class="btn btn-white" onclick="showModal('joinWorker')" style="margin-right:8px;">✏️ 修改服务信息</button>
+            <button class="btn btn-white" onclick="switchMode()" style="margin-right:8px;">👤 切到普通用户页面</button>
+            <button class="btn btn-white" onclick="leaveWorker()" style="color:#ff3b3b;border-color:#ffd1db;">🚪 注销入驻</button>
+        </div>
+    </div>
+
+    <div class="worker-section">
+        <h3>📋 我的服务信息</h3>
+        <div id="myServiceInfo"></div>
+    </div>
+
+    <div class="worker-section">
+        <h3>📅 可预约时间设置（用户只能预约你设置的日期）</h3>
+        <div class="schedule-add">
+            <input type="date" id="workerDateInput">
+            <button class="btn btn-pink" onclick="addWorkerSchedule()">添加可预约日期</button>
+        </div>
+        <div id="myScheduleList" class="schedule-grid"></div>
+    </div>
+
+    <div class="worker-section">
+        <h3>📨 用户预约订单</h3>
+        <div id="myOrdersList"></div>
+    </div>
+
+    <div class="worker-section">
+        <h3>💬 收到的临时会话（用户咨询）</h3>
+        <div id="myConversations" class="conv-list"></div>
+    </div>
+</div>
+
+<!-- 通用弹窗 -->
+<div class="mask" id="mask">
+    <div class="modal" id="mainModal">
+        <div class="close" onclick="hideModal()">× 关闭</div>
+        <h3 id="modalTitle"></h3>
+        <div id="modalContent"></div>
+    </div>
+</div>
+
+<!-- 聊天弹窗 -->
+<div class="mask" id="chatMask">
+    <div class="modal modal-chat" id="chatModal">
+        <div class="close" onclick="closeChatModal()">× 关闭</div>
+        <div class="chat-header" id="chatHeader"></div>
+        <div class="chat-box" id="chatBox"></div>
+        <div class="chat-input-area">
+            <button class="icon-btn" onclick="toggleEmojiPanel()" title="表情包">😊</button>
+            <button class="icon-btn" onclick="document.getElementById('imgInput').click()" title="发送图片">🖼️</button>
+            <input type="file" id="imgInput" accept="image/*" style="display:none" onchange="sendImageMsg(this)">
+            <input class="chat-input" id="msgInput" placeholder="输入消息..." onkeydown="if(event.key==='Enter')sendMsg()">
+            <button class="send-btn" onclick="sendMsg()">发送</button>
+        </div>
+        <div id="emojiPanel" class="emoji-panel" style="display:none;">
+            <span onclick="insertEmoji('😊')">😊</span>
+            <span onclick="insertEmoji('😂')">😂</span>
+            <span onclick="insertEmoji('🥰')">🥰</span>
+            <span onclick="insertEmoji('😍')">😍</span>
+            <span onclick="insertEmoji('🤔')">🤔</span>
+            <span onclick="insertEmoji('😘')">😘</span>
+            <span onclick="insertEmoji('😎')">😎</span>
+            <span onclick="insertEmoji('😭')">😭</span>
+            <span onclick="insertEmoji('😡')">😡</span>
+            <span onclick="insertEmoji('👍')">👍</span>
+            <span onclick="insertEmoji('👏')">👏</span>
+            <span onclick="insertEmoji('🙏')">🙏</span>
+            <span onclick="insertEmoji('💕')">💕</span>
+            <span onclick="insertEmoji('✨')">✨</span>
+            <span onclick="insertEmoji('🎉')">🎉</span>
+            <span onclick="insertEmoji('💄')">💄</span>
+            <span onclick="insertEmoji('📸')">📸</span>
+            <span onclick="insertEmoji('💯')">💯</span>
+        </div>
+    </div>
+</div>
+
+<!-- 会话列表 -->
+<div class="mask" id="convMask">
+    <div class="modal modal-conv" id="convModal">
+        <div class="close" onclick="closeConvModal()">× 关闭</div>
+        <h3>我的会话</h3>
+        <div class="conv-list" id="convList"></div>
+    </div>
+</div>
+
+<!-- 图片预览 -->
+<div class="image-viewer" id="imageViewer" onclick="this.style.display='none'">
+    <img id="imageViewerImg">
+</div>
+
+<footer class="footer">
+    妆遇集 © 2026 美妆摄影服务平台 ｜ 数据保存在你的浏览器本地，可永久使用
+</footer>
+
+<script>
+/* ================= 数据层 ================= */
+// 8 个虚拟从业者（userId 用 9001-9008 避开真实用户 ID；isVirtual 标记用于查询隔离）
+const VIRTUAL_WORKERS = [
+    {id:1,userId:9001,isVirtual:true,name:'林晚妆',type:'makeup',skill:'新娘妆',price:'800元/次',intro:'5年新娘妆经验，擅长韩式妆造',avatar:'https://picsum.photos/id/64/200/200',portfolio:'https://picsum.photos/id/15/400/300,https://picsum.photos/id/16/400/300'},
+    {id:2,userId:9002,isVirtual:true,name:'陈语妆',type:'makeup',skill:'COS妆',price:'600元/次',intro:'二次元妆造达人，还原度超高',avatar:'https://picsum.photos/id/65/200/200',portfolio:'https://picsum.photos/id/17/400/300,https://picsum.photos/id/18/400/300'},
+    {id:3,userId:9003,isVirtual:true,name:'苏晴妆',type:'makeup',skill:'日常妆',price:'300元/次',intro:'清透伪素颜天花板，约会/通勤必备',avatar:'https://picsum.photos/id/66/200/200',portfolio:'https://picsum.photos/id/19/400/300,https://picsum.photos/id/20/400/300'},
+    {id:4,userId:9004,isVirtual:true,name:'夏星妆',type:'makeup',skill:'聚会妆',price:'500元/次',intro:'氛围感妆容，派对/晚宴C位必备',avatar:'https://picsum.photos/id/67/200/200',portfolio:'https://picsum.photos/id/21/400/300,https://picsum.photos/id/22/400/300'},
+    {id:5,userId:9005,isVirtual:true,name:'顾言摄',type:'photo',skill:'婚礼摄影',price:'1200元/次',intro:'纪实风婚礼跟拍，记录感动瞬间',avatar:'https://picsum.photos/id/68/200/200',portfolio:'https://picsum.photos/id/23/400/300,https://picsum.photos/id/24/400/300'},
+    {id:6,userId:9006,isVirtual:true,name:'江屿摄',type:'photo',skill:'人像写真',price:'800元/次',intro:'日系/韩系写真，打造专属氛围感',avatar:'https://picsum.photos/id/69/200/200',portfolio:'https://picsum.photos/id/25/400/300,https://picsum.photos/id/26/400/300'},
+    {id:7,userId:9007,isVirtual:true,name:'许念摄',type:'photo',skill:'古风摄影',price:'1000元/次',intro:'古风场景+妆造全流程，圆你汉服梦',avatar:'https://picsum.photos/id/70/200/200',portfolio:'https://picsum.photos/id/27/400/300,https://picsum.photos/id/28/400/300'},
+    {id:8,userId:9008,isVirtual:true,name:'温然摄',type:'photo',skill:'旅拍',price:'1500元/次',intro:'城市/户外旅拍，边玩边拍不尴尬',avatar:'https://picsum.photos/id/71/200/200',portfolio:'https://picsum.photos/id/29/400/300,https://picsum.photos/id/30/400/300'}
+];
+
+// 聊天已取消自动回复：发完消息就完事，对端要回就自己打字回
+
+/* ================= localStorage 数据存储 ================= */
+const DB = {
+    get(key, def) {
+        try { const v = localStorage.getItem('zyj_'+key); return v ? JSON.parse(v) : def; }
+        catch(e) { return def; }
+    },
+    set(key, val) { localStorage.setItem('zyj_'+key, JSON.stringify(val)); },
+    nextId(arr) { return arr.length === 0 ? 1 : Math.max(...arr.map(x => x.id||0)) + 1; }
+};
+
+// 初始化数据
+const DATA_VERSION = '2.0';
+function initData() {
+    // 数据版本升级：清掉旧版本数据，避免虚拟 worker 误关联真实用户
+    if (DB.get('version', null) !== DATA_VERSION) {
+        DB.set('workers', VIRTUAL_WORKERS);
+        DB.set('users', []);
+        DB.set('orders', []);
+        DB.set('chat', []);
+        DB.set('comments', []);
+        DB.set('schedule', generateInitialSchedule());
+        DB.set('version', DATA_VERSION);
+    }
+}
+
+// 查询自己的 worker 记录（真实入驻，排除虚拟）
+function getMyWorker() {
+    if (!loginUser) return null;
+    return DB.get('workers', []).find(w => !w.isVirtual && w.userId === loginUser.id);
+}
+
+function generateInitialSchedule() {
+    const list = [];
+    const today = new Date();
+    for (let w = 0; w < 4; w++) {
+        for (let d = 0; d < 5; d++) {
+            const date = new Date(today);
+            date.setDate(today.getDate() + w * 7 + d);
+            const dateStr = date.toISOString().slice(0, 10);
+            VIRTUAL_WORKERS.forEach(w => {
+                list.push({ id: list.length + 1, workerId: w.id, appointDate: dateStr });
+            });
+        }
+    }
+    return list;
+}
+
+/* ================= 全局状态 ================= */
+let loginUser = null;
+let currentMode = "user";
+let currentWorkerId = 0;
+let currentWorkerName = "";
+let currentPeerId = null;
+let currentPeerName = "";
+let currentPeerAvatar = "";
+let chatPollTimer = null;
+let workerPollTimer = null;
+let commentFileList = [];
+let commentRating = 5;
+
+/* ================= 工具函数 ================= */
+function toast(msg) {
+    const t = document.createElement('div');
+    t.className = 'toast';
+    t.innerText = msg;
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 2000);
+}
+
+function timeStr(ts) {
+    const d = new Date(ts);
+    const now = new Date();
+    const diff = (now - d) / 1000;
+    if (diff < 60) return '刚刚';
+    if (diff < 3600) return Math.floor(diff/60) + '分钟前';
+    if (diff < 86400) return Math.floor(diff/3600) + '小时前';
+    if (diff < 604800) return Math.floor(diff/86400) + '天前';
+    return d.toLocaleDateString();
+}
+
+function escHtml(s) {
+    return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = e => resolve(e.target.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+    });
+}
+
+/* ================= 渲染卡片 ================= */
+function buildCard(item, ratings) {
+    const r = ratings[item.id] || { avg: 0, count: 0 };
+    const isMine = loginUser && item.userId === loginUser.id;
+    const bookBtnText = isMine ? '👀 查看详情' : '立即预约';
+    const bookBtnAction = isMine ? `openDetail(${item.id})` : `goOrder(${item.id},'${escHtml(item.name)}')`;
+    const selfTag = isMine ? ' <span style="display:inline-block;background:#fff5f7;color:#ff6b81;font-size:11px;padding:1px 8px;border-radius:10px;margin-left:6px;border:1px solid #ffd1db;">✨ 自己的</span>' : '';
+    return `
+        <div class="card" data-type="${item.skill}" data-wid="${item.id}" data-wname="${item.name}">
+            <img src="${item.avatar}" class="card-avatar" onclick="openDetail(${item.id})">
+            <div class="card-info">
+                <div class="card-name">
+                    <span>${escHtml(item.name)}</span>${selfTag}
+                    <span class="card-rating" style="color:#ff9500;">★ ${r.avg}</span>
+                </div>
+                <div class="card-desc">擅长：${escHtml(item.skill)}</div>
+                <div class="card-desc" style="height:36px;">${escHtml(item.intro||'')}</div>
+                <div class="card-price">${escHtml(item.price||'价格面议')}</div>
+                <button class="card-btn" onclick="${bookBtnAction}">${bookBtnText}</button>
+                <button class="card-btn-second" onclick="openDetail(${item.id})">查看详情/评价</button>
+                <button class="card-btn-second" onclick="startChat(${item.userId},'${escHtml(item.name)}','${item.avatar}')">发起聊天</button>
+            </div>
+        </div>`;
+}
+
+function renderMakeupList(list, targetId) {
+    const target = targetId || 'makeupList';
+    const ratings = computeAllRatings(list);
+    const html = list.map(item => buildCard(item, ratings)).join('');
+    document.getElementById(target).innerHTML = html || '<div class="empty-state"><div class="empty-state-icon">💄</div>暂无美妆从业者</div>';
+}
+
+function renderPhotoList(list, targetId) {
+    const target = targetId || 'photoList';
+    const ratings = computeAllRatings(list);
+    const html = list.map(item => buildCard(item, ratings)).join('');
+    document.getElementById(target).innerHTML = html || '<div class="empty-state"><div class="empty-state-icon">📷</div>暂无摄影从业者</div>';
+}
+
+function renderCards() {
+    const workers = DB.get('workers', []);
+    const makeupList = workers.filter(w => w.type === 'makeup');
+    const photoList = workers.filter(w => w.type === 'photo');
+    renderMakeupList(makeupList, 'makeupList');
+    renderPhotoList(photoList, 'photoList');
+}
+
+function bindFilterTags(scope, type) {
+    // 通过事件委托，已经写在 HTML 里了，这里保留为占位
+}
+
+function computeAllRatings(workers) {
+    const comments = DB.get('comments', []);
+    const result = {};
+    workers.forEach(w => {
+        const wc = comments.filter(c => c.workerId === w.id);
+        if (wc.length > 0) {
+            const avg = wc.reduce((s, c) => s + (c.rating || 5), 0) / wc.length;
+            result[w.id] = { avg: avg.toFixed(1), count: wc.length };
+        } else {
+            result[w.id] = { avg: '暂无', count: 0 };
+        }
+    });
+    return result;
+}
+
+function filterCard(tagName, type, dom) {
+    // 切换标签 active
+    document.querySelectorAll('#' + type + 'Tags .tag').forEach(t => t.classList.remove('active'));
+    if (dom) dom.classList.add('active');
+    // 重新查询并过滤
+    const workers = DB.get('workers', []);
+    let filtered = workers.filter(w => w.type === type);
+    if (tagName !== 'all') {
+        filtered = filtered.filter(w => w.skill === tagName);
+    }
+    if (type === 'makeup') {
+        renderMakeupList(filtered, 'makeupList');
+    } else {
+        renderPhotoList(filtered, 'photoList');
+    }
+}
+
+function globalSearch() {
+    const key = document.getElementById('globalSearch').value.trim().toLowerCase();
+    document.querySelectorAll('.card').forEach(card => {
+        card.style.display = card.innerText.toLowerCase().includes(key) ? 'block' : 'none';
+    });
+}
+
+function goHome() {
+    document.getElementById('homeBanner').style.display = 'flex';
+    document.getElementById('makeup').style.display = 'block';
+    document.getElementById('photo').style.display = 'block';
+    document.getElementById('myOrdersPage').style.display = 'none';
+    document.getElementById('workerPage').style.display = 'none';
+    document.querySelectorAll('.nav-menu a').forEach(a => a.classList.remove('active'));
+    document.querySelector('.nav-menu a[data-page="home"]').classList.add('active');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+    renderHome();
+}
+
+function goMakeup() {
+    document.getElementById('homeBanner').style.display = 'none';
+    document.getElementById('photo').style.display = 'none';
+    document.getElementById('myOrdersPage').style.display = 'none';
+    document.getElementById('workerPage').style.display = 'none';
+    document.getElementById('makeup').style.display = 'block';
+    document.querySelectorAll('.nav-menu a').forEach(a => a.classList.remove('active'));
+    document.querySelector('.nav-menu a[data-page="makeup"]').classList.add('active');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+    renderMakeupPage();
+}
+
+function goPhoto() {
+    document.getElementById('homeBanner').style.display = 'none';
+    document.getElementById('makeup').style.display = 'none';
+    document.getElementById('myOrdersPage').style.display = 'none';
+    document.getElementById('workerPage').style.display = 'none';
+    document.getElementById('photo').style.display = 'block';
+    document.querySelectorAll('.nav-menu a').forEach(a => a.classList.remove('active'));
+    document.querySelector('.nav-menu a[data-page="photo"]').classList.add('active');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+    renderPhotoPage();
+}
+
+function renderHome() {
+    // 首页：化妆师/摄影师前 3 个作为推荐
+    const allWorkers = DB.get('workers', []);
+    const top3Makeup = allWorkers.filter(w => w.type === 'makeup').slice(0, 3);
+    const top3Photo = allWorkers.filter(w => w.type === 'photo').slice(0, 3);
+    renderMakeupList(top3Makeup, 'makeupList');
+    renderPhotoList(top3Photo, 'photoList');
+    // 重置标签 active 状态
+    document.querySelectorAll('#makeupTags .tag').forEach(t => {
+        t.classList.toggle('active', t.dataset.tag === 'all');
+    });
+    document.querySelectorAll('#photoTags .tag').forEach(t => {
+        t.classList.toggle('active', t.dataset.tag === 'all');
+    });
+}
+
+function renderMakeupPage() {
+    // 美妆专区整页：显示所有化妆师
+    const allWorkers = DB.get('workers', []);
+    const makeupList = allWorkers.filter(w => w.type === 'makeup');
+    renderMakeupList(makeupList, 'makeupList');
+    document.querySelectorAll('#makeupTags .tag').forEach(t => {
+        t.classList.toggle('active', t.dataset.tag === 'all');
+    });
+}
+
+function renderPhotoPage() {
+    // 摄影专区整页：显示所有摄影师
+    const allWorkers = DB.get('workers', []);
+    const photoList = allWorkers.filter(w => w.type === 'photo');
+    renderPhotoList(photoList, 'photoList');
+    document.querySelectorAll('#photoTags .tag').forEach(t => {
+        t.classList.toggle('active', t.dataset.tag === 'all');
+    });
+}
+
+/* ================= 用户认证 ================= */
+function showModal(type, extra) {
+    document.getElementById('mask').style.display = 'flex';
+    const title = document.getElementById('modalTitle');
+    const content = document.getElementById('modalContent');
+    const modal = document.getElementById('mainModal');
+    modal.className = 'modal';
+
+    if (type === 'login') {
+        title.innerText = '账号登录';
+        content.innerHTML = `
+            <input type="text" id="loginAccount" placeholder="用户名">
+            <input type="password" id="loginPwd" placeholder="密码">
+            <div class="tip" id="loginTip"></div>
+            <button class="submit" onclick="doLogin()">登录</button>
+            <p style="text-align:center;margin-top:15px;font-size:13px;color:#666;">还没有账号？<a style="color:#ff6b81;cursor:pointer" onclick="showModal('register')">立即注册</a></p>`;
+    } else if (type === 'register') {
+        title.innerText = '用户注册';
+        content.innerHTML = `
+            <input type="text" id="regAccount" placeholder="设置用户名">
+            <input type="password" id="regPwd" placeholder="设置密码（至少4位）">
+            <input type="text" id="regPhone" placeholder="手机号码（选填）">
+            <div class="tip" id="regTip"></div>
+            <button class="submit" onclick="doRegister()">注册</button>
+            <p style="text-align:center;margin-top:15px;font-size:13px;color:#666;">已有账号？<a style="color:#ff6b81;cursor:pointer" onclick="showModal('login')">立即登录</a></p>`;
+    } else if (type === 'order') {
+        title.innerText = '提交预约 - ' + currentWorkerName;
+        const schedule = DB.get('schedule', []).filter(s => s.workerId === currentWorkerId);
+        const opts = schedule.map(s => `<option value="${s.appointDate}">${s.appointDate}</option>`).join('');
+        content.innerHTML = `
+            <select id="selectDate"><option value="">请选择预约日期</option>${opts}</select>
+            <textarea id="orderContent" placeholder="预约备注、需求说明"></textarea>
+            <div class="tip" id="orderTip"></div>
+            <button class="submit" onclick="submitOrder()">确认预约</button>`;
+    } else if (type === 'profile') {
+        title.innerText = '个人主页';
+        const avatar = loginUser.avatar || 'https://picsum.photos/200/200';
+        content.innerHTML = `
+            <img src="${avatar}" class="profile-avatar" id="profileAvatar">
+            <input type="file" id="newAvatarFile" accept="image/*" onchange="previewAvatar(this)">
+            <input type="text" id="newNick" value="${escHtml(loginUser.username)}" placeholder="修改昵称">
+            <div class="tip" id="profileTip"></div>
+            <button class="submit" onclick="updateProfile()">保存修改</button>
+            <button class="btn btn-white" style="width:100%;margin-top:10px" onclick="deleteAccount()">注销账号</button>`;
+    } else if (type === 'joinWorker') {
+        const myWorker = getMyWorker();
+        const isEdit = !!myWorker;
+        title.innerText = isEdit ? '修改服务信息' : '申请入驻成为化妆师/摄影师';
+        const defaultType = myWorker ? myWorker.type : 'makeup';
+        const defaultName = myWorker ? myWorker.name : (loginUser ? loginUser.username : '');
+        const defaultSkill = myWorker ? myWorker.skill : '';
+        const defaultPrice = myWorker ? myWorker.price : '';
+        const defaultIntro = myWorker ? myWorker.intro : '';
+        content.innerHTML = `
+            <div class="form-group-title">📝 基本信息</div>
+            <input type="text" id="workName" value="${escHtml(defaultName)}" placeholder="姓名 / 对外昵称" autocomplete="off">
+            <div class="form-hint">📌 您填写的姓名会展示在主页给用户查看</div>
+            <div class="form-group-title">💄 入驻角色</div>
+            <select id="workType" onchange="onWorkTypeChange()">
+                <option value="makeup" ${defaultType==='makeup'?'selected':''}>💄 化妆师</option>
+                <option value="photo" ${defaultType==='photo'?'selected':''}>📷 摄影师</option>
+            </select>
+            <div class="form-group-title" id="workSkillTitle">${defaultType==='makeup'?'💋 擅长妆容':'📷 擅长摄影风格'}</div>
+            <input type="text" id="workSkill" value="${escHtml(defaultSkill)}" placeholder="${defaultType==='makeup'?'如：新娘妆 / COS妆 / 日常通勤妆':'如：婚礼摄影 / 人像写真 / 古风 / 旅拍'}" autocomplete="off">
+            <input type="text" id="workPrice" value="${escHtml(defaultPrice)}" placeholder="收费标准（如：500元/次，不填则面议）" autocomplete="off">
+            <textarea id="workIntro" placeholder="个人简介（向用户介绍你的经验和风格）">${escHtml(defaultIntro)}</textarea>
+            <div class="form-group-title">🖼️ 个人头像（${myWorker && myWorker.avatar ? '已设置，可重新上传' : '可选'}）</div>
+            <input type="file" id="workAvatar" accept="image/*">
+            <div class="form-group-title">📁 上传作品（可多张，jpg/png）</div>
+            <input type="file" id="workPortfolio" multiple accept="image/*">
+            ${myWorker && myWorker.portfolio ? `<div class="form-hint">📎 已有 ${myWorker.portfolio.split(',').filter(Boolean).length} 张作品，上传新作品将替换全部</div>` : ''}
+            <div class="tip" id="joinTip"></div>
+            <button class="submit" onclick="doJoinWorker()">${isEdit ? '保存修改' : '提交入驻申请'}</button>`;
+    } else if (type === 'schedule') {
+        title.innerText = '设置可预约日期';
+        content.innerHTML = `
+            <input type="date" id="appointDate">
+            <div class="tip" id="scheduleTip"></div>
+            <button class="submit" onclick="addSchedule()">添加日期</button>`;
+    } else if (type === 'detail') {
+        modal.className = 'modal modal-full';
+        title.innerText = extra.name + ' - 详情与评价';
+        renderDetail(extra.id);
+    }
+}
+
+function hideModal() { document.getElementById('mask').style.display = 'none'; }
+
+function onWorkTypeChange() {
+    const type = document.getElementById('workType').value;
+    const title = document.getElementById('workSkillTitle');
+    const skill = document.getElementById('workSkill');
+    if (type === 'makeup') {
+        title.innerText = '💋 擅长妆容';
+        skill.placeholder = '如：新娘妆 / COS妆 / 日常通勤妆';
+    } else {
+        title.innerText = '📷 擅长摄影风格';
+        skill.placeholder = '如：婚礼摄影 / 人像写真 / 古风 / 旅拍';
+    }
+}
+
+function doRegister() {
+    const account = document.getElementById('regAccount').value.trim();
+    const pwd = document.getElementById('regPwd').value.trim();
+    const phone = document.getElementById('regPhone').value.trim();
+    const tip = document.getElementById('regTip');
+    if (!account || !pwd) { tip.innerText = '用户名和密码不能为空'; return; }
+    if (pwd.length < 4) { tip.innerText = '密码至少4位'; return; }
+    const users = DB.get('users', []);
+    if (users.find(u => u.username === account)) { tip.innerText = '用户名已存在'; return; }
+    const newUser = {
+        id: DB.nextId(users), username: account, password: pwd, phone: phone,
+        avatar: '', isWorker: 0, workerType: '', createTime: Date.now()
+    };
+    users.push(newUser);
+    DB.set('users', users);
+    toast('注册成功，请登录');
+    showModal('login');
+}
+
+function doLogin() {
+    const account = document.getElementById('loginAccount').value.trim();
+    const pwd = document.getElementById('loginPwd').value.trim();
+    const tip = document.getElementById('loginTip');
+    if (!account || !pwd) { tip.innerText = '请输入用户名和密码'; return; }
+    const users = DB.get('users', []);
+    const user = users.find(u => u.username === account && u.password === pwd);
+    if (!user) { tip.innerText = '账号或密码错误'; return; }
+    loginUser = user;
+    currentMode = 'user';
+    toast('登录成功');
+    hideModal();
+    renderUserBar();
+    renderCards();
+}
+
+function logout() {
+    if (chatPollTimer) { clearInterval(chatPollTimer); chatPollTimer = null; }
+    loginUser = null;
+    currentMode = 'user';
+    goHome();
+    renderUserBar();
+}
+
+function renderUserBar() {
+    if (!loginUser) {
+        document.getElementById('userBox').innerHTML = `
+            <button class="btn btn-white" onclick="showModal('login')">登录</button>
+            <button class="btn btn-white" onclick="showModal('register')">注册</button>`;
+        return;
+    }
+    let html = `<span style="font-size:14px;color:#666;">${escHtml(loginUser.username)}</span>`;
+    const unread = getUnreadCount(loginUser.id);
+    html += `<button class="btn btn-white" onclick="openConvList()">消息 ${unread>0?`<span class="badge">${unread}</span>`:''}</button>`;
+    if (loginUser.isWorker) {
+        html += `<button class="btn btn-white" onclick="switchMode()">${currentMode==='worker'?'用户模式':'从业者'}</button>`;
+        if (currentMode === 'worker') {
+            html += `<button class="btn btn-white" onclick="showModal('schedule')">设档期</button>`;
+        } else {
+            html += `<button class="btn btn-pink" onclick="goMyOrders()">我的预约</button>`;
+        }
+    } else {
+        const myWorker = getMyWorker();
+        if (!myWorker) {
+            html += `<button class="btn btn-pink" onclick="showModal('joinWorker')">入驻</button>`;
+        }
+        html += `<button class="btn btn-pink" onclick="goMyOrders()">我的预约</button>`;
+    }
+    html += `<button class="btn btn-white" onclick="showModal('profile')">我的</button>`;
+    html += `<button class="btn btn-white" onclick="logout()">退出</button>`;
+    document.getElementById('userBox').innerHTML = html;
+
+    // 同步顶部导航的"申请入驻"和"我的工作台"显示
+    const navJoin = document.getElementById('navJoinItem');
+    const navWorker = document.getElementById('navWorkerItem');
+    if (loginUser && loginUser.isWorker) {
+        // 已入驻：隐藏"申请入驻"按钮，显示"我的工作台"
+        if (navJoin) navJoin.style.display = 'none';
+        if (navWorker) navWorker.style.display = 'list-item';
+    } else {
+        // 未登录或未入驻：显示"申请入驻"，隐藏"我的工作台"
+        if (navJoin) {
+            navJoin.style.display = 'list-item';
+            const joinA = navJoin.querySelector('a');
+            if (joinA) joinA.innerText = '申请入驻';
+        }
+        if (navWorker) navWorker.style.display = 'none';
+    }
+}
+
+function switchMode() {
+    currentMode = currentMode === 'user' ? 'worker' : 'user';
+    if (currentMode === 'worker') {
+        goWorkerPage();
+    } else {
+        goHome();
+    }
+    renderUserBar();
+}
+
+// 顶部导航"申请入驻"点击处理
+function clickJoinNav() {
+    if (!loginUser) {
+        showModal('login');
+        return;
+    }
+    const myWorker = getMyWorker();
+    if (myWorker) {
+        // 已入驻：弹出修改服务信息框（不直接跳工作台，让用户重新填写）
+        showModal('joinWorker');
+    } else {
+        // 未入驻：弹出入驻表单
+        showModal('joinWorker');
+    }
+}
+
+// 进入从业者工作台
+function goWorkerPage() {
+    if (!loginUser) { showModal('login'); return; }
+    const myWorker = getMyWorker();
+    if (!myWorker) {
+        showModal('joinWorker');
+        return;
+    }
+    currentMode = 'worker';
+    document.getElementById('homeBanner').style.display = 'none';
+    document.getElementById('makeup').style.display = 'none';
+    document.getElementById('photo').style.display = 'none';
+    document.getElementById('myOrdersPage').style.display = 'none';
+    document.getElementById('workerPage').style.display = 'block';
+    document.querySelectorAll('.nav-menu a').forEach(a => a.classList.remove('active'));
+    document.querySelector('.nav-menu a[data-page="worker"]').classList.add('active');
+    loadWorkerPage();
+    window.scrollTo({top: 0, behavior: 'smooth'});
+    renderUserBar();
+    // 启动工作台轮询：5 秒自动刷新订单与会话
+    if (workerPollTimer) clearInterval(workerPollTimer);
+    workerPollTimer = setInterval(() => {
+        if (currentMode === 'worker' && document.getElementById('workerPage').style.display === 'block') {
+            loadWorkerPage();
+        } else {
+            clearInterval(workerPollTimer);
+            workerPollTimer = null;
+        }
+    }, 5000);
+}
+
+function goMyOrders() {
+    if (!loginUser) { showModal('login'); return; }
+    document.getElementById('homeBanner').style.display = 'none';
+    document.getElementById('makeup').style.display = 'none';
+    document.getElementById('photo').style.display = 'none';
+    document.getElementById('workerPage').style.display = 'none';
+    document.getElementById('myOrdersPage').style.display = 'block';
+    document.querySelectorAll('.nav-menu a').forEach(a => a.classList.remove('active'));
+    document.querySelector('.nav-menu a[data-page="orders"]').classList.add('active');
+    loadUserOrders();
+}
+
+function loadUserOrders() {
+    const container = document.getElementById('myOrdersContainer');
+    if (!loginUser) { container.innerHTML = '<div class="empty-state">请先登录</div>'; return; }
+    const orders = DB.get('orders', []).filter(o => o.userId === loginUser.id).sort((a,b) => b.createTime - a.createTime);
+    if (orders.length === 0) {
+        container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📅</div>暂无预约</div>';
+        return;
+    }
+    let html = '';
+    orders.forEach(o => {
+        const reviewBtn = o.status === '已完成' ? '' : `<button class="btn btn-white" onclick="markComplete(${o.id})">确认完成</button>`;
+        html += `<div class="order-item">
+            <div class="order-info">
+                <p><strong>${escHtml(o.workerName)}</strong> · ${escHtml(o.workerSkill || '')}</p>
+                <p>预约日期：${o.appointDate}</p>
+                <p>备注：${escHtml(o.content) || '无'}</p>
+                <p>状态：<span style="color:#ff6b81">${o.status || '待确认'}</span> · ${timeStr(o.createTime)}</p>
+            </div>
+            <div class="order-actions">
+                <button class="btn btn-pink" onclick="openDetail(${o.workerId}, ${o.id})">评价/查看</button>
+                <button class="btn btn-white" onclick="startChat(${o.workerUserId||0},'${escHtml(o.workerName)}','')">联系</button>
+                ${reviewBtn}
+            </div>
+        </div>`;
+    });
+    container.innerHTML = html;
+}
+
+function markComplete(orderId) {
+    const orders = DB.get('orders', []);
+    const o = orders.find(x => x.id === orderId);
+    if (o) { o.status = '已完成'; DB.set('orders', orders); toast('已确认完成，可以评价啦'); loadUserOrders(); }
+}
+
+function loadWorkerPage() {
+    if (!loginUser) return;
+    const myWorker = getMyWorker();
+    if (!myWorker) {
+        document.getElementById('myServiceInfo').innerHTML = '<p style="color:#999">您还未完成入驻，请先<a style="color:#ff6b81;cursor:pointer" onclick="showModal(\'joinWorker\')">申请入驻</a></p>';
+        document.getElementById('myScheduleList').innerHTML = '<p style="color:#999">入驻后即可设置可预约时间</p>';
+        document.getElementById('myOrdersList').innerHTML = '<p style="color:#999">暂无订单</p>';
+        document.getElementById('myConversations').innerHTML = '<p style="color:#999">暂无消息</p>';
+        return;
+    }
+
+    // 1. 服务信息（含作品）
+    const portfolios = myWorker.portfolio ? myWorker.portfolio.split(',').filter(Boolean) : [];
+    const portfolioHtml = portfolios.length > 0
+        ? `<div style="margin-top:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;">
+            ${portfolios.map((url, i) => `<img src="${url}" style="width:100%;height:110px;object-fit:cover;border-radius:6px;cursor:pointer" onclick="viewImage('${url}')">`).join('')}
+           </div>
+           <div style="margin-top:8px;font-size:12px;color:#999;">共 ${portfolios.length} 张作品 · 用户可在主页查看</div>`
+        : '<div style="margin-top:10px;font-size:13px;color:#999;">暂未上传作品</div>';
+    document.getElementById('myServiceInfo').innerHTML = `
+        <div class="card" style="max-width:380px;">
+            <img src="${myWorker.avatar}" class="card-avatar">
+            <div class="card-info">
+                <div class="card-name">${escHtml(myWorker.name)} <span style="font-size:12px;color:#ff6b81;">[${myWorker.type === 'makeup' ? '化妆师' : '摄影师'}]</span></div>
+                <div class="card-desc">擅长：${escHtml(myWorker.skill)}</div>
+                <div class="card-price">${escHtml(myWorker.price)}</div>
+                <div class="card-desc">${escHtml(myWorker.intro||'')}</div>
+            </div>
+        </div>
+        <div style="margin-top:18px;">
+            <h4 style="font-size:15px;color:#333;margin-bottom:8px;">📷 我的作品集</h4>
+            ${portfolioHtml}
+        </div>`;
+
+    // 2. 可预约时间列表
+    renderWorkerSchedule(myWorker.id);
+
+    // 3. 订单列表
+    const orders = DB.get('orders', []).filter(o => o.workerId === myWorker.id).sort((a,b) => b.createTime - a.createTime);
+    if (orders.length === 0) {
+        document.getElementById('myOrdersList').innerHTML = '<div class="empty-state"><div class="empty-state-icon">📭</div>暂无预约订单</div>';
+    } else {
+        let html = '';
+        orders.forEach(o => {
+            const actionBtn = o.status === '待确认'
+                ? `<button class="btn btn-pink" onclick="acceptOrder(${o.id})">接受</button>`
+                : (o.status === '已接受' ? `<button class="btn btn-white" onclick="finishOrder(${o.id})">标记完成</button>` : '');
+            html += `<div class="order-item">
+                <div class="order-info">
+                    <p><strong>${escHtml(o.userName)}</strong></p>
+                    <p>预约日期：${o.appointDate}</p>
+                    <p>备注：${escHtml(o.content)||'无'}</p>
+                    <p>状态：<span style="color:#ff6b81">${o.status||'待确认'}</span> · ${timeStr(o.createTime)}</p>
+                </div>
+                <div class="order-actions">
+                    <button class="btn btn-white" onclick="startChat(${o.userId},'${escHtml(o.userName)}','')">💬 沟通</button>
+                    ${actionBtn}
+                </div>
+            </div>`;
+        });
+        document.getElementById('myOrdersList').innerHTML = html;
+    }
+
+    // 4. 收到的会话（按会话对方分组，取最后一条）
+    renderWorkerConversations(myWorker.id);
+}
+
+// 渲染从业者档期
+function renderWorkerSchedule(workerId) {
+    const schedules = DB.get('schedule', []).filter(s => s.workerId === workerId).sort((a,b) => a.appointDate.localeCompare(b.appointDate));
+    if (schedules.length === 0) {
+        document.getElementById('myScheduleList').innerHTML = '<p style="color:#999;font-size:13px;">还没有可预约日期，请用上方表单添加</p>';
+        return;
+    }
+    const html = schedules.map(s => `
+        <div class="schedule-chip">
+            <span class="del" onclick="deleteWorkerSchedule(${s.id})" title="删除">×</span>
+            📅 ${s.appointDate}
+        </div>`).join('');
+    document.getElementById('myScheduleList').innerHTML = html;
+}
+
+function addWorkerSchedule() {
+    if (!loginUser) return;
+    const dateInput = document.getElementById('workerDateInput');
+    const appointDate = dateInput.value;
+    if (!appointDate) { toast('请选择日期'); return; }
+    const myWorker = getMyWorker();
+    if (!myWorker) return;
+    const schedules = DB.get('schedule', []);
+    if (schedules.find(s => s.workerId === myWorker.id && s.appointDate === appointDate)) {
+        toast('该日期已存在'); return;
+    }
+    const newSchedule = {
+        id: DB.nextId(schedules),
+        workerId: myWorker.id,
+        appointDate: appointDate,
+        createTime: Date.now()
+    };
+    schedules.push(newSchedule);
+    DB.set('schedule', schedules);
+    toast('已添加可预约日期');
+    dateInput.value = '';
+    renderWorkerSchedule(myWorker.id);
+}
+
+function deleteWorkerSchedule(scheduleId) {
+    if (!confirm('确定删除该可预约日期？')) return;
+    const schedules = DB.get('schedule', []).filter(s => s.id !== scheduleId);
+    DB.set('schedule', schedules);
+    const myWorker = getMyWorker();
+    if (myWorker) renderWorkerSchedule(myWorker.id);
+}
+
+// 渲染从业者收到的会话列表
+function renderWorkerConversations(workerId) {
+    if (!loginUser) return;
+    const chat = DB.get('chat', []);
+    // 找出所有发给当前从业者的消息，按 fromId 分组
+    const received = chat.filter(m => m.toId === loginUser.id);
+    if (received.length === 0) {
+        document.getElementById('myConversations').innerHTML = '<div class="empty-state"><div class="empty-state-icon">💬</div>暂无用户咨询</div>';
+        return;
+    }
+    // 按 fromId 分组，取每组最后一条
+    const users = DB.get('users', []);
+    const map = new Map();
+    received.forEach(m => {
+        if (!map.has(m.fromId)) map.set(m.fromId, []);
+        map.get(m.fromId).push(m);
+    });
+    const items = [];
+    map.forEach((msgs, fromId) => {
+        msgs.sort((a,b) => a.time - b.time);
+        const last = msgs[msgs.length - 1];
+        const u = users.find(x => x.id === fromId);
+        const unread = msgs.filter(m => !m.read && m.toId === loginUser.id).length;
+        items.push({
+            fromId, last, user: u, unread
+        });
+    });
+    items.sort((a,b) => b.last.time - a.last.time);
+
+    let html = '';
+    items.forEach(it => {
+        const name = it.user ? escHtml(it.user.username) : '用户#'+it.fromId;
+        const avatar = it.user && it.user.avatar ? it.user.avatar : 'https://picsum.photos/100/100';
+        const lastText = it.last.type === 'image' ? '🖼️ [图片]' : escHtml((it.last.text || '').slice(0, 30));
+        const unreadHtml = it.unread > 0 ? `<span class="conv-unread">${it.unread}</span>` : '';
+        const safeName = name.replace(/'/g, "\\'");
+        html += `<div class="conv-item" onclick="replyToUser(${it.fromId},'${safeName}','${avatar}')">
+            <img src="${avatar}" class="conv-avatar" onerror="this.src='https://picsum.photos/100/100'">
+            <div class="conv-info">
+                <div class="conv-name">${name}${unreadHtml}</div>
+                <div class="conv-last">${lastText}</div>
+            </div>
+            <div class="conv-time">${timeStr(it.last.time)}</div>
+            <button class="conv-delete" onclick="event.stopPropagation();deleteWorkerConversation(${it.fromId},'${safeName}')" title="删除对话">🗑</button>
+        </div>`;
+    });
+    document.getElementById('myConversations').innerHTML = html;
+}
+
+// 从业者删除与某用户的历史对话
+function deleteWorkerConversation(fromId, userName) {
+    if (!confirm('确定删除与「' + userName + '」的所有历史对话吗？此操作不可恢复')) return;
+    const chat = DB.get('chat', []).filter(m => !(
+        (m.fromId === fromId && m.toId === loginUser.id) ||
+        (m.fromId === loginUser.id && m.toId === fromId)
+    ));
+    DB.set('chat', chat);
+    toast('已删除与「' + userName + '」的对话');
+    const myWorker = getMyWorker();
+    if (myWorker) renderWorkerConversations(myWorker.id);
+}
+
+// 从业者点击用户会话后打开聊天窗口
+function replyToUser(userId, userName, userAvatar) {
+    startChat(userId, userName, userAvatar);
+    // 标记来自该用户的消息为已读
+    const chat = DB.get('chat', []);
+    chat.forEach(m => {
+        if (m.fromId === userId && m.toId === loginUser.id) m.read = true;
+    });
+    DB.set('chat', chat);
+}
+
+function acceptOrder(orderId) {
+    const orders = DB.get('orders', []);
+    const o = orders.find(x => x.id === orderId);
+    if (o) { o.status = '已接受'; DB.set('orders', orders); toast('已接受订单'); loadWorkerPage(); }
+}
+
+function finishOrder(orderId) {
+    const orders = DB.get('orders', []);
+    const o = orders.find(x => x.id === orderId);
+    if (o) { o.status = '已完成'; DB.set('orders', orders); toast('已标记完成'); loadWorkerPage(); }
+}
+
+async function doJoinWorker() {
+    if (!loginUser) { hideModal(); showModal('login'); return; }
+    const name = document.getElementById('workName').value.trim();
+    const skill = document.getElementById('workSkill').value.trim();
+    const price = document.getElementById('workPrice').value.trim();
+    const intro = document.getElementById('workIntro').value.trim();
+    const type = document.getElementById('workType').value;
+    const tip = document.getElementById('joinTip');
+    if (!name) { tip.innerText = '请填写姓名 / 昵称'; return; }
+    if (!skill) {
+        tip.innerText = type === 'makeup' ? '请填写擅长妆容' : '请填写擅长摄影风格';
+        return;
+    }
+    const avatarFile = document.getElementById('workAvatar').files[0];
+    const portfolioFiles = document.getElementById('workPortfolio').files;
+    const workers = DB.get('workers', []);
+    let myWorker = getMyWorker();
+    if (!myWorker) {
+        const avatar = avatarFile ? await fileToBase64(avatarFile) : 'https://picsum.photos/200/200';
+        const portfolios = [];
+        for (let i=0; i<portfolioFiles.length; i++) {
+            portfolios.push(await fileToBase64(portfolioFiles[i]));
+        }
+        myWorker = {
+            id: DB.nextId(workers), userId: loginUser.id, name, type, skill, price, intro, avatar,
+            portfolio: portfolios.join(',')
+        };
+        workers.push(myWorker);
+        loginUser.isWorker = 1;
+        loginUser.workerType = type;
+        const users = DB.get('users', []);
+        const u = users.find(x => x.id === loginUser.id);
+        if (u) { u.isWorker = 1; u.workerType = type; DB.set('users', users); }
+        toast('入驻成功！欢迎来到工作台');
+    } else {
+        // 修改模式：更新已有 worker 的资料
+        myWorker.name = name;
+        myWorker.type = type;
+        myWorker.skill = skill;
+        myWorker.price = price;
+        myWorker.intro = intro;
+        if (avatarFile) {
+            myWorker.avatar = await fileToBase64(avatarFile);
+        }
+        if (portfolioFiles.length > 0) {
+            const portfolios = [];
+            for (let i=0; i<portfolioFiles.length; i++) {
+                portfolios.push(await fileToBase64(portfolioFiles[i]));
+            }
+            myWorker.portfolio = portfolios.join(',');
+        }
+        loginUser.workerType = type;
+        const users = DB.get('users', []);
+        const u = users.find(x => x.id === loginUser.id);
+        if (u) { u.workerType = type; DB.set('users', users); }
+        toast('服务信息已更新');
+    }
+    DB.set('workers', workers);
+    hideModal();
+    renderUserBar();
+    renderCards();
+    goWorkerPage();
+}
+
+// 注销入驻：删除当前用户的 worker 资料，退出从业者模式
+function leaveWorker() {
+    if (!loginUser) return;
+    const myWorker = getMyWorker();
+    if (!myWorker) {
+        toast('您还未入驻');
+        return;
+    }
+    if (!confirm('确定要注销入驻吗？\n\n注销后：\n· 您的服务信息会从主页下架\n· 您之前设置的档期会被清空\n· 历史订单和聊天记录仍会保留供您查看\n\n此操作不可恢复，是否继续？')) return;
+    // 删除 worker（只删自己的真实 worker，不碰虚拟）
+    const workers = DB.get('workers', []);
+    const newWorkers = workers.filter(w => w.isVirtual || w.id !== myWorker.id);
+    DB.set('workers', newWorkers);
+    // 清空该 worker 的可预约档期
+    const schedules = DB.get('schedule', []).filter(s => s.workerId !== myWorker.id);
+    DB.set('schedule', schedules);
+    // 更新用户表
+    loginUser.isWorker = 0;
+    loginUser.workerType = null;
+    const users = DB.get('users', []);
+    const u = users.find(x => x.id === loginUser.id);
+    if (u) { u.isWorker = 0; u.workerType = null; DB.set('users', users); }
+    // 停止工作台轮询
+    if (typeof workerPollTimer !== 'undefined' && workerPollTimer) {
+        clearInterval(workerPollTimer);
+        workerPollTimer = null;
+    }
+    currentMode = 'user';
+    toast('已注销入驻，欢迎重新以用户身份使用');
+    renderUserBar();
+    renderCards();
+    goHome();
+}
+
+function previewAvatar(dom) {
+    const file = dom.files[0];
+    if (!file) return;
+    fileToBase64(file).then(base64 => {
+        document.getElementById('profileAvatar').src = base64;
+    });
+}
+
+async function updateProfile() {
+    const newName = document.getElementById('newNick').value.trim();
+    const tip = document.getElementById('profileTip');
+    if (!newName) { tip.innerText = '昵称不能为空'; return; }
+    const file = document.getElementById('newAvatarFile').files[0];
+    const avatar = file ? await fileToBase64(file) : null;
+    const users = DB.get('users', []);
+    const u = users.find(x => x.id === loginUser.id);
+    if (u) {
+        u.username = newName;
+        if (avatar) u.avatar = avatar;
+        DB.set('users', users);
+        loginUser.username = newName;
+        if (avatar) loginUser.avatar = avatar;
+        toast('资料已更新');
+        hideModal();
+        renderUserBar();
+    }
+}
+
+function deleteAccount() {
+    if (!confirm('确定注销账号？此操作不可恢复！')) return;
+    const users = DB.get('users', []).filter(u => u.id !== loginUser.id);
+    DB.set('users', users);
+    const workers = DB.get('workers', []).filter(w => w.userId !== loginUser.id);
+    DB.set('workers', workers);
+    const chat = DB.get('chat', []).filter(c => c.fromId !== loginUser.id && c.toId !== loginUser.id);
+    DB.set('chat', chat);
+    const orders = DB.get('orders', []).filter(o => o.userId !== loginUser.id);
+    DB.set('orders', orders);
+    const comments = DB.get('comments', []).filter(c => c.userId !== loginUser.id);
+    DB.set('comments', comments);
+    toast('账号已注销');
+    logout();
+    hideModal();
+}
+
+function addSchedule() {
+    const date = document.getElementById('appointDate').value;
+    const tip = document.getElementById('scheduleTip');
+    if (!date) { tip.innerText = '请选择日期'; return; }
+    const myWorker = getMyWorker();
+    if (!myWorker) { tip.innerText = '请先完成入驻'; return; }
+    const schedule = DB.get('schedule', []);
+    if (schedule.find(s => s.workerId === myWorker.id && s.appointDate === date)) {
+        tip.innerText = '该日期已存在'; return;
+    }
+    schedule.push({ id: DB.nextId(schedule), workerId: myWorker.id, appointDate: date });
+    DB.set('schedule', schedule);
+    toast('日期添加成功');
+    hideModal();
+}
+
+function goOrder(wid, wname) {
+    if (!loginUser) { showModal('login'); return; }
+    // 自己不能预约自己
+    const workers = DB.get('workers', []);
+    const w = workers.find(x => x.id === wid);
+    if (w && w.userId === loginUser.id) {
+        toast('不能预约自己的服务哦～');
+        return;
+    }
+    currentWorkerId = wid;
+    currentWorkerName = wname;
+    showModal('order');
+}
+
+function submitOrder() {
+    const date = document.getElementById('selectDate').value;
+    const content = document.getElementById('orderContent').value.trim();
+    const tip = document.getElementById('orderTip');
+    if (!date) { tip.innerText = '请选择预约日期'; return; }
+    const workers = DB.get('workers', []);
+    const w = workers.find(x => x.id === currentWorkerId);
+    const orders = DB.get('orders', []);
+    const newOrder = {
+        id: DB.nextId(orders), userId: loginUser.id, workerId: currentWorkerId,
+        workerUserId: w?.userId || 0,
+        userName: loginUser.username, workerName: currentWorkerName,
+        workerSkill: w?.skill || '',
+        appointDate: date, content: content, status: '待确认', createTime: Date.now()
+    };
+    orders.push(newOrder);
+    DB.set('orders', orders);
+    toast('预约成功！');
+    hideModal();
+}
+
+/* ================= 聊天 ================= */
+function startChat(uid, name, avatar) {
+    if (!loginUser) { showModal('login'); return; }
+    if (uid === loginUser.id) { toast('不能和自己聊天'); return; }
+    currentPeerId = uid;
+    currentPeerName = name;
+    currentPeerAvatar = avatar || 'https://picsum.photos/200/200';
+    document.getElementById('chatHeader').innerHTML = `
+        <img src="${currentPeerAvatar}" class="chat-header-avatar">
+        <span>与 ${escHtml(name)} 聊天</span>`;
+    document.getElementById('chatMask').style.display = 'flex';
+    loadChatRecord();
+    if (chatPollTimer) clearInterval(chatPollTimer);
+    chatPollTimer = setInterval(() => {
+        if (currentPeerId) loadChatRecord(true);
+    }, 3000);
+}
+
+function closeChatModal() {
+    document.getElementById('chatMask').style.display = 'none';
+    if (chatPollTimer) { clearInterval(chatPollTimer); chatPollTimer = null; }
+    currentPeerId = null;
+}
+
+function loadChatRecord(silent) {
+    if (!currentPeerId || !loginUser) return;
+    const chat = DB.get('chat', []);
+    const records = chat.filter(c =>
+        (c.fromId === loginUser.id && c.toId === currentPeerId) ||
+        (c.fromId === currentPeerId && c.toId === loginUser.id)
+    ).sort((a,b) => a.createTime - b.createTime);
+    // 标记已读
+    chat.forEach(c => { if (c.fromId === currentPeerId && c.toId === loginUser.id) c.isRead = 1; });
+    DB.set('chat', chat);
+    const box = document.getElementById('chatBox');
+    const oldScroll = box.scrollTop;
+    const atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 50;
+    let html = '';
+    records.forEach(msg => {
+        const isMe = msg.fromId === loginUser.id;
+        const avatar = isMe ? (loginUser.avatar || 'https://picsum.photos/200/200') : currentPeerAvatar;
+        let contentHtml = '';
+        if (msg.msgType === 'image') {
+            contentHtml = `<img src="${msg.msg}" style="max-width:200px;max-height:200px;border-radius:6px;cursor:pointer" onclick="viewImage('${msg.msg}')">`;
+        } else {
+            contentHtml = escHtml(msg.msg);
+        }
+        html += `<div class="${isMe?'msg-me':'msg-other'}">
+            ${isMe ? `<span class="msg-time">${timeStr(msg.createTime)}</span>` : ''}
+            ${isMe ? '' : `<img src="${avatar}" class="msg-avatar">`}
+            <div class="msg-content ${isMe?'me-content':'other-content'}">${contentHtml}</div>
+            ${isMe ? `<img src="${avatar}" class="msg-avatar">` : ''}
+            ${isMe ? '' : `<span class="msg-time">${timeStr(msg.createTime)}</span>`}
+        </div>`;
+    });
+    if (records.length === 0) html = '<div class="empty-state"><div class="empty-state-icon">💬</div>开始聊天吧</div>';
+    box.innerHTML = html;
+    if (atBottom || !silent) box.scrollTop = box.scrollHeight;
+    if (!silent) renderUserBar();
+}
+
+function sendMsg() {
+    const input = document.getElementById('msgInput');
+    const msg = input.value.trim();
+    if (!msg || !currentPeerId) return;
+    saveChatMsg(loginUser.id, loginUser.username, currentPeerId, currentPeerName, msg, 'text');
+    input.value = '';
+    loadChatRecord();
+}
+
+function sendImageMsg(dom) {
+    const file = dom.files[0];
+    if (!file || !currentPeerId) return;
+    fileToBase64(file).then(base64 => {
+        saveChatMsg(loginUser.id, loginUser.username, currentPeerId, currentPeerName, base64, 'image');
+        loadChatRecord();
+    });
+    dom.value = '';
+}
+
+function saveChatMsg(fromId, fromName, toId, toName, msg, msgType) {
+    const chat = DB.get('chat', []);
+    chat.push({
+        id: DB.nextId(chat), fromId, fromName, toId, toName,
+        msg, msgType: msgType || 'text', isRead: 0, createTime: Date.now()
+    });
+    DB.set('chat', chat);
+}
+
+// 自动回复相关已删除：triggerAutoReply、AUTO_REPLIES、DEFAULT_REPLIES 全部移除
+
+function toggleEmojiPanel() {
+    const p = document.getElementById('emojiPanel');
+    p.style.display = p.style.display === 'none' ? 'block' : 'none';
+}
+
+function insertEmoji(emoji) {
+    const input = document.getElementById('msgInput');
+    input.value += emoji;
+    input.focus();
+    document.getElementById('emojiPanel').style.display = 'none';
+}
+
+function viewImage(url) {
+    document.getElementById('imageViewerImg').src = url;
+    document.getElementById('imageViewer').style.display = 'flex';
+}
+
+function getUnreadCount(uid) {
+    return DB.get('chat', []).filter(c => c.toId === uid && !c.isRead).length;
+}
+
+function openConvList() {
+    if (!loginUser) return;
+    document.getElementById('convMask').style.display = 'flex';
+    const chat = DB.get('chat', []);
+    const myChats = chat.filter(c => c.fromId === loginUser.id || c.toId === loginUser.id);
+    const convMap = {};
+    myChats.forEach(c => {
+        const peerId = c.fromId === loginUser.id ? c.toId : c.fromId;
+        const peerName = c.fromId === loginUser.id ? c.toName : c.fromName;
+        if (!convMap[peerId]) convMap[peerId] = { peerId, peerName, lastTime: 0, lastMsg: '', lastMsgType: 'text', unread: 0 };
+        if (c.createTime > convMap[peerId].lastTime) {
+            convMap[peerId].lastTime = c.createTime;
+            convMap[peerId].lastMsg = c.msg;
+            convMap[peerId].lastMsgType = c.msgType;
+        }
+        if (c.toId === loginUser.id && !c.isRead) convMap[peerId].unread++;
+    });
+    const list = Object.values(convMap).sort((a,b) => b.lastTime - a.lastTime);
+    const listDom = document.getElementById('convList');
+    if (list.length === 0) {
+        listDom.innerHTML = '<div class="empty-state"><div class="empty-state-icon">💬</div>暂无会话</div>';
+        return;
+    }
+    const workers = DB.get('workers', []);
+    listDom.innerHTML = list.map(c => {
+        const worker = workers.find(w => w.userId === c.peerId);
+        const avatar = worker ? worker.avatar : 'https://picsum.photos/200/200';
+        const preview = c.lastMsgType === 'image' ? '🖼️ [图片]' : escHtml(c.lastMsg);
+        return `<div class="conv-item" onclick="openConv(${c.peerId},'${escHtml(c.peerName).replace(/'/g,"\\'")}','${avatar}')">
+            <img src="${avatar}" class="conv-avatar">
+            <div class="conv-body">
+                <div class="conv-top">
+                    <span class="conv-name">${escHtml(c.peerName)}</span>
+                    <span class="conv-time">${timeStr(c.lastTime)}</span>
+                </div>
+                <div class="conv-top">
+                    <div class="conv-last">${preview}</div>
+                    ${c.unread>0?`<span class="conv-unread">${c.unread}</span>`:''}
+                </div>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+function openConv(peerId, peerName, avatar) {
+    closeConvModal();
+    startChat(peerId, peerName, avatar);
+}
+
+function closeConvModal() { document.getElementById('convMask').style.display = 'none'; }
+
+/* ================= 评论功能 ================= */
+function openDetail(workerId, orderId) {
+    const workers = DB.get('workers', []);
+    const w = workers.find(x => x.id === workerId);
+    if (!w) return;
+    document.getElementById('mask').style.display = 'flex';
+    document.getElementById('mainModal').className = 'modal modal-full';
+    document.getElementById('modalTitle').innerText = w.name + ' - 详情与评价';
+    renderDetail(workerId, orderId);
+}
+
+function renderDetail(workerId, orderId) {
+    const workers = DB.get('workers', []);
+    const w = workers.find(x => x.id === workerId);
+    if (!w) return;
+    const portfolio = (w.portfolio || '').split(',').filter(Boolean);
+    const portfolioHtml = portfolio.length > 0
+        ? `<div class="portfolio-box">${portfolio.map(p => `<img src="${p}" onclick="viewImage('${p}')">`).join('')}</div>`
+        : '<p style="color:#999">暂无作品</p>';
+    document.getElementById('modalContent').innerHTML = `
+        <div style="display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;">
+            <img src="${w.avatar}" style="width:120px;height:120px;border-radius:12px;object-fit:cover;">
+            <div style="flex:1;min-width:200px;">
+                <h2 style="margin-bottom:8px;">${escHtml(w.name)}</h2>
+                <p style="color:#666;margin-bottom:5px;">擅长：${escHtml(w.skill)}</p>
+                <p style="color:#ff6b81;font-weight:bold;font-size:18px;margin-bottom:5px;">${escHtml(w.price)}</p>
+                <p style="color:#666;">${escHtml(w.intro||'')}</p>
+                <button class="btn btn-pink" style="margin-top:10px" onclick="goOrder(${w.id},'${escHtml(w.name)}');hideModal();">立即预约</button>
+                <button class="btn btn-white" style="margin-top:10px" onclick="startChat(${w.userId},'${escHtml(w.name)}','${w.avatar}');hideModal();">发起聊天</button>
+            </div>
+        </div>
+        <h4 style="margin:20px 0 10px;color:#333;">作品集</h4>
+        ${portfolioHtml}
+        <div class="comment-section" id="commentSection_${workerId}"></div>`;
+    renderComments(workerId, orderId);
+}
+
+function renderComments(workerId, orderId) {
+    const sec = document.getElementById('commentSection_' + workerId);
+    if (!sec) return;
+    const all = DB.get('comments', []).filter(c => c.workerId === workerId);
+    const avg = all.length > 0 ? (all.reduce((s,c) => s + (c.rating||5), 0) / all.length).toFixed(1) : '暂无';
+    const counts = [0,0,0,0,0];
+    all.forEach(c => { const r = Math.min(5, Math.max(1, c.rating||5)); counts[5-r]++; });
+    let commentInput = '';
+    if (loginUser) {
+        commentInput = `<div class="comment-input-area">
+            <div class="rating-stars" id="ratingStars_${workerId}">
+                ${[1,2,3,4,5].map(i => `<span class="star ${i<=5?'active':''}" data-r="${i}" onclick="setRating(${workerId},${i})">★</span>`).join('')}
+            </div>
+            <textarea class="comment-textarea" id="commentText_${workerId}" placeholder="说说你的体验～支持文字、表情包 😊、图片"></textarea>
+            <div class="upload-tools">
+                <button class="icon-btn" onclick="document.getElementById('commentFile_${workerId}').click()" title="上传图片">🖼️</button>
+                <button class="icon-btn" onclick="toggleCommentEmoji(${workerId})" title="表情包">😊</button>
+                <input type="file" id="commentFile_${workerId}" accept="image/*" multiple style="display:none" onchange="previewCommentFiles(${workerId}, this)">
+                <button class="btn btn-pink" style="margin-left:auto" onclick="submitComment(${workerId}, ${orderId||0})">发布评价</button>
+            </div>
+            <div class="upload-preview" id="commentPreview_${workerId}"></div>
+            <div id="commentEmoji_${workerId}" class="emoji-panel" style="display:none;">
+                ${['😊','😂','🥰','😍','🤔','😘','😎','😭','👍','👏','🙏','💕','✨','🎉','💄','📸','💯','❤️','🌟','🔥'].map(e => `<span onclick="insertCommentEmoji(${workerId},'${e}')">${e}</span>`).join('')}
+            </div>
+        </div>`;
+    } else {
+        commentInput = `<div style="text-align:center;padding:15px;color:#999;background:#fafafa;border-radius:8px;">登录后即可评价</div>`;
+    }
+    let listHtml = all.length === 0 ? '<div class="empty-state"><div class="empty-state-icon">💬</div>暂无评价</div>' : '';
+    listHtml = `<div class="rating-summary">
+        <div class="rating-big">${avg}</div>
+        <div class="rating-detail">
+            <p>${'★'.repeat(Math.round(avg))}${'☆'.repeat(5-Math.round(avg))}</p>
+            <p>共 ${all.length} 条评价</p>
+        </div>
+    </div>` + listHtml;
+    all.sort((a,b) => b.createTime - a.createTime).forEach(c => {
+        const stars = '★'.repeat(c.rating||5) + '☆'.repeat(5-(c.rating||5));
+        const imgs = (c.attachments || []).filter(a => a.type === 'image');
+        const isMine = loginUser && c.userId === loginUser.id;
+        listHtml += `<div class="comment-item">
+            <img src="${c.userAvatar || 'https://picsum.photos/100/100'}" class="comment-avatar">
+            <div class="comment-body">
+                <div class="comment-user">
+                    <span class="comment-name">${escHtml(c.userName)}</span>
+                    <span class="comment-stars">${stars}</span>
+                    <span class="comment-time">${timeStr(c.createTime)}</span>
+                </div>
+                <div class="comment-text">${escHtml(c.content)}</div>
+                ${imgs.length>0?`<div class="comment-images">${imgs.map(a => `<img src="${a.url}" onclick="viewImage('${a.url}')">`).join('')}</div>`:''}
+                ${isMine ? `<div class="comment-actions"><span onclick="deleteComment(${c.id})">删除</span></div>` : ''}
+            </div>
+        </div>`;
+    });
+    sec.innerHTML = `
+        <h4 style="margin-bottom:15px;color:#333;">用户评价（${all.length}）</h4>
+        ${commentInput}
+        <div id="commentList_${workerId}">${listHtml}</div>`;
+}
+
+function setRating(workerId, r) {
+    commentRating = r;
+    document.querySelectorAll(`#ratingStars_${workerId} .star`).forEach(s => {
+        s.classList.toggle('active', parseInt(s.dataset.r) <= r);
+    });
+}
+
+function previewCommentFiles(workerId, input) {
+    const preview = document.getElementById('commentPreview_' + workerId);
+    Array.from(input.files).forEach(file => {
+        fileToBase64(file).then(base64 => {
+            commentFileList.push(base64);
+            const div = document.createElement('div');
+            div.className = 'upload-preview-item';
+            div.innerHTML = `<img src="${base64}"><div class="del" onclick="this.parentElement.remove();commentFileList=commentFileList.filter(f=>f!=='${base64}')">×</div>`;
+            preview.appendChild(div);
+        });
+    });
+    input.value = '';
+}
+
+function toggleCommentEmoji(workerId) {
+    const p = document.getElementById('commentEmoji_' + workerId);
+    p.style.display = p.style.display === 'none' ? 'block' : 'none';
+}
+
+function insertCommentEmoji(workerId, emoji) {
+    const t = document.getElementById('commentText_' + workerId);
+    t.value += emoji;
+    t.focus();
+    document.getElementById('commentEmoji_' + workerId).style.display = 'none';
+}
+
+function submitComment(workerId, orderId) {
+    if (!loginUser) { showModal('login'); return; }
+    const text = document.getElementById('commentText_' + workerId).value.trim();
+    if (!text && commentFileList.length === 0) { toast('请输入评价内容或上传图片'); return; }
+    const comments = DB.get('comments', []);
+    const newC = {
+        id: DB.nextId(comments), userId: loginUser.id, userName: loginUser.username,
+        userAvatar: loginUser.avatar || 'https://picsum.photos/100/100',
+        workerId, orderId: orderId || null,
+        content: text, rating: commentRating || 5,
+        attachments: commentFileList.map(url => ({type:'image', url})),
+        createTime: Date.now()
+    };
+    comments.push(newC);
+    DB.set('comments', comments);
+    commentFileList = [];
+    toast('评价成功');
+    renderComments(workerId, orderId);
+    renderCards();
+}
+
+function deleteComment(cid) {
+    if (!confirm('确定删除此评价？')) return;
+    const comments = DB.get('comments', []).filter(c => !(c.id === cid && c.userId === loginUser.id));
+    DB.set('comments', comments);
+    toast('已删除');
+    const sec = document.querySelector('.comment-section');
+    if (sec) {
+        const wid = parseInt(sec.id.replace('commentSection_',''));
+        renderComments(wid);
+    }
+    renderCards();
+}
+
+/* ================= 启动 ================= */
+window.onload = function() {
+    initData();
+    renderHome();
+    renderUserBar();
+};
+</script>
+</body>
+</html>
